@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSÃO INFORMÁTICA: FASES</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'ARIAL BLACK', GADGET, SAN-SERIF; 
+            background-color: #E8F0F2; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        .header-logo { width: 60px; height: auto; margin-bottom: 5px; }
+        h1 { color: #2C3E50; font-size: 1.2rem; margin-bottom: 5px; text-align: center; text-transform: uppercase; }
+        .instrucoes { font-size: 0.8rem; margin-bottom: 10px; color: #555; font-weight: bold; text-align: center; }
+
+        /* ESTRUTURA DE FASES */
+        #FASE1, #FASE2, #FASE3 { width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; }
+        #FASE2, #FASE3 { display: none; }
+
+        /* FASE 1: DRAG & DROP */
+        #ITEMS-BANK { 
+            background: #FFF; border: 3px solid #3498DB; border-radius: 10px; 
+            width: 100%; min-height: 120px; display: flex; flex-wrap: wrap; 
+            gap: 8px; justify-content: center; align-content: flex-start;
+            padding: 15px; margin-bottom: 15px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .ITEM { 
+            background-color: #3498DB; color: white; padding: 10px; 
+            border-radius: 5px; cursor: grab; font-size: 0.65rem; 
+            text-align: center; box-shadow: 2px 2px 0px #2980B9;
+            width: 160px; line-height: 1.3;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #GAME-CONTAINER { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-bottom: 15px; }
+        .COLUMN { 
+            background-color: #FFFFFF; border: 3px dashed #BDC3C7; border-radius: 10px; 
+            flex: 1; min-height: 300px; display: flex; flex-direction: column; 
+            gap: 8px; padding: 10px; transition: background 0.3s;
+        }
+        .COLUMN h2 { 
+            text-align: center; font-size: 0.7rem; color: #FFF; background: #2C3E50; 
+            padding: 8px; border-radius: 5px; display: flex; align-items: center; 
+            justify-content: center; gap: 5px; margin-bottom: 5px;
+        }
+        .COLUMN h2 img { width: 18px; }
+        .COLUMN.DRAG-OVER { background-color: #D6EAF8; border-color: #3498DB; }
+        .ITEM.CORRECT { background-color: #27AE60; box-shadow: 2px 2px 0px #1E8449; cursor: default; width: 100%; }
+
+        /* FASE 2: QUIZ */
+        .quiz-card { background: white; padding: 25px; border-radius: 15px; border: 4px solid #E67E22; width: 100%; max-width: 600px; text-align: center; }
+        .pergunta { font-size: 1rem; margin-bottom: 20px; color: #2C3E50; line-height: 1.5; }
+        .opcoes { display: flex; flex-direction: column; gap: 10px; }
+        .btn-opcao { 
+            background: #3498DB; color: white; border: none; padding: 15px; 
+            border-radius: 8px; cursor: pointer; font-family: 'ARIAL BLACK'; 
+            font-size: 0.75rem; transition: 0.2s; box-shadow: 0 3px 0 #2980B9;
+        }
+        .btn-opcao:hover { background: #2980B9; transform: scale(1.02); }
+
+        /* FASE 3: REGISTRO NO CADERNO */
+        .caderno-box { 
+            background: #FFFBE6; border: 4px solid #F1C40F; border-radius: 15px; 
+            width: 100%; max-width: 550px; padding: 25px; 
+            box-shadow: 8px 8px 0px #F39C12;
+        }
+        .caderno-box h2 { color: #D35400; font-size: 1.2rem; margin-bottom: 10px; text-decoration: underline; text-align: center; }
+        .caderno-box p { color: #555; font-size: 0.9rem; margin-bottom: 20px; font-style: italic; text-align: center; }
+        .lista-caderno { 
+            text-align: left; background: white; padding: 20px; 
+            border-radius: 10px; border: 1px solid #BDC3C7; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .lista-caderno li { 
+            margin-bottom: 15px; font-size: 0.85rem; color: #2C3E50; 
+            list-style-position: inside; border-bottom: 1px dashed #DDD; padding-bottom: 5px;
+        }
+
+        /* FEEDBACK E BOTÕES */
+        #MESSAGE { font-weight: bold; font-size: 1.1rem; min-height: 40px; margin: 10px 0; text-align: center; }
+        .btn-proximo { 
+            background-color: #27AE60; color: white; border: none; padding: 15px 30px; 
+            border-radius: 10px; font-family: 'ARIAL BLACK'; cursor: pointer; 
+            box-shadow: 0px 5px 0px #1E8449; margin-top: 15px; font-size: 1rem;
+        }
+        .btn-proximo:hover { background-color: #1E8449; transform: translateY(-2px); }
+
+        .final-screen { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .final-screen img { width: 100px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <img src="https://img.icons8.com/color/144/000000/monitor.png" alt="Monitor" class="header-logo">
+
+    <div id="FASE1">
+        <h1>Fase 1: Missão Organização</h1>
+        <p class="instrucoes">ARRASTE AS REGRAS PARA A COLUNA CORRETA!</p>
+        <div id="ITEMS-BANK"></div>
+        <div id="GAME-CONTAINER">
+            <div class="COLUMN" data-category="IDA" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <h2><img src="https://img.icons8.com/color/48/000000/walking.png"> IDA AO LAB</h2>
+            </div>
+            <div class="COLUMN" data-category="AULA" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <h2><img src="https://img.icons8.com/color/48/000000/keyboard.png"> DURANTE A AULA</h2>
+            </div>
+            <div class="COLUMN" data-category="FIM" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                <h2><img src="https://img.icons8.com/color/48/000000/export.png"> FIM DA AULA</h2>
+            </div>
+        </div>
+        <button id="NEXT-PHASE-BTN" class="btn-proximo" style="display:none" onclick="startPhase2()">➡️ IR PARA O QUIZ FINAL</button>
+    </div>
+
+    <div id="FASE2">
+        <h1>🧠 DESAFIO QUIZ</h1>
+        <p class="instrucoes">RESPONDA CORRETAMENTE PARA GANHAR O TROFÉU!</p>
+        <div class="quiz-card">
+            <div id="PERGUNTA-TEXTO" class="pergunta"></div>
+            <div id="OPCOES-QUIZ" class="opcoes"></div>
+        </div>
+    </div>
+
+    <div id="FASE3">
+        <div class="final-screen">
+            <img src="https://img.icons8.com/color/144/000000/trophy.png">
+            <h1>MISSÃO CUMPRIDA!</h1>
+        </div>
+        <div class="caderno-box">
+            <h2>REGRAS DA INFORMÁTICA</h2>
+            <p>Copie estas 4 regras para seu caderno:</p>
+            <ul id="LISTA-REGISTRO" class="lista-caderno"></ul>
+        </div>
+    </div>
+
+    <div id="MESSAGE"></div>
+
+    <script>
+        const rules = [
+            { id: "1", text: "ANDAR EM FILA, COM CALMA E SILÊNCIO", cat: "IDA" },
+            { id: "2", text: "NÃO CORRER NOS CORREDORES E ESCADAS", cat: "IDA" },
+            { id: "3", text: "MANTER MATERIAL JUNTO AO CORPO E RESPEITAR O COLEGA", cat: "IDA" },
+            { id: "4", text: "ENTRAR NA SALA EM ORDEM E SEM CORRER", cat: "IDA" },
+            { id: "5", text: "CUIDAR E PRESERVAR OS EQUIPAMENTOS", cat: "AULA" },
+            { id: "6", text: "LEVANTAR A MÃO PARA FALAR", cat: "AULA" },
+            { id: "7", text: "FAZER AS ATIVIDADES COM CAPRICHO E ATENÇÃO", cat: "AULA" },
+            { id: "8", text: "OUVIR E SEGUIR AS ORIENTAÇÕES DA PROFESSORA", cat: "AULA" },
+            { id: "9", text: "SER COLEGA DE TODOS AJUDANDO NAS DIFICULDADES", cat: "AULA" },
+            { id: "10", text: "NÃO ACESSAR SITES SEM AUTORIZAÇÃO", cat: "AULA" },
+            { id: "11", text: "MANTER AMBIENTE LIMPO E ORGANIZADO", cat: "AULA" },
+            { id: "12", text: "AGUARDAR AUTORIZAÇÃO PARA FAZER A FILA E SAIR", cat: "FIM" },
+            { id: "13", text: "ORGANIZAR MESA E FECHAR APLICATIVOS ANTES DE SAIR", cat: "FIM" },
+            { id: "14", text: "VOLTAR PARA A SALA EM FILA E SILÊNCIO", cat: "FIM" }
+        ];
+
+        const quizData = [
+            { q: "COMO DEVEMOS NOS DESLOCAR PELO CORREDOR ATÉ A SALA DE INFORMÁTICA?", correct: "ANDAR EM FILA, COM CALMA E SILÊNCIO" },
+            { q: "O QUE TENHO QUE FAZER QUANDO TIVER DÚVIDA OU QUISER FALAR ALGO?", correct: "LEVANTAR A MÃO PARA FALAR" },
+            { q: "COMO DEVEMOS UTILIZAR OS COMPUTADORES DA ESCOLA?", correct: "CUIDAR E PRESERVAR OS EQUIPAMENTOS" },
+            { q: "O QUE FAZER ANTES DE SAIR DA SALA?", correct: "ORGANIZAR MESA E FECHAR APLICATIVOS ANTES DE SAIR" }
+        ];
+
+        let currentQuestion = 0;
+
+        function initGame() {
+            const bank = document.getElementById('ITEMS-BANK');
+            [...rules].sort(() => Math.random() - 0.5).forEach(rule => {
+                const div = document.createElement('div');
+                div.className = 'ITEM';
+                div.draggable = true;
+                div.id = 'item-' + rule.id;
+                div.innerText = rule.text;
+                div.dataset.cat = rule.cat;
+                div.ondragstart = drag;
+                bank.appendChild(div);
+            });
+        }
+
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function allowDrop(ev) { ev.preventDefault(); ev.currentTarget.classList.add('DRAG-OVER'); }
+        function dragLeave(ev) { ev.currentTarget.classList.remove('DRAG-OVER'); }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const column = ev.currentTarget;
+            column.classList.remove('DRAG-OVER');
+            const data = ev.dataTransfer.getData("text");
+            const item = document.getElementById(data);
+            if (item.dataset.cat === column.getAttribute('data-category')) {
+                item.classList.add('CORRECT');
+                item.draggable = false;
+                column.appendChild(item);
+                showMessage("✅ MUITO BEM!", "GREEN");
+                checkPhase1Win();
+            } else { showMessage("❌ TENTE OUTRA COLUNA!", "RED"); }
+        }
+
+        function showMessage(txt, color) {
+            const m = document.getElementById('MESSAGE');
+            m.innerText = txt; m.style.color = color;
+        }
+
+        function checkPhase1Win() {
+            if (document.querySelectorAll('.ITEM.CORRECT').length === rules.length) {
+                document.getElementById('NEXT-PHASE-BTN').style.display = 'block';
+                showMessage("🎉 EXCELENTE! AGORA VAMOS PARA O DESAFIO!", "#27AE60");
+            }
+        }
+
+        function startPhase2() {
+            document.getElementById('FASE1').style.display = 'none';
+            document.getElementById('FASE2').style.display = 'flex';
+            loadQuiz();
+        }
+
+        function loadQuiz() {
+            if (currentQuestion >= quizData.length) { showPhase3(); return; }
+            const data = quizData[currentQuestion];
+            document.getElementById('PERGUNTA-TEXTO').innerText = data.q;
+            const container = document.getElementById('OPCOES-QUIZ');
+            container.innerHTML = '';
+            
+            let choices = [data.correct];
+            while(choices.length < 3) {
+                let r = rules[Math.floor(Math.random()*rules.length)].text;
+                if(!choices.includes(r)) choices.push(r);
+            }
+            
+            choices.sort(() => Math.random() - 0.5).forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-opcao';
+                btn.innerText = c;
+                btn.onclick = () => {
+                    if(c === data.correct) {
+                        currentQuestion++; showMessage("🌟 ISSO MESMO!", "GREEN"); setTimeout(loadQuiz, 600);
+                    } else { showMessage("❌ OPS! TENTE OUTRA!", "RED"); }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function showPhase3() {
+            document.getElementById('FASE2').style.display = 'none';
+            document.getElementById('FASE3').style.display = 'flex';
+            document.getElementById('MESSAGE').style.display = 'none';
+            
+            const lista = document.getElementById('LISTA-REGISTRO');
+            // Sorteia 4 regras únicas
+            const sortedRules = [...rules].sort(() => Math.random() - 0.5).slice(0, 4);
+            sortedRules.forEach(r => {
+                const li = document.createElement('li');
+                li.innerText = r.text;
+                lista.appendChild(li);
+            });
+        }
+
+        window.onload = initGame;
+    </script>
+</body>
+</html>
